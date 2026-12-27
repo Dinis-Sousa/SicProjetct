@@ -23,7 +23,10 @@ export const register = async (name, email, password) => {
 
   const hashedPassword = await bcrypt.hash(password, 12);
 
-  const id = await createUser(name, email, hashedPassword);
+  const id = await createUser(name,
+    email,
+    hashedPassword,
+    "user");
 
   return { id, name, email };
 };
