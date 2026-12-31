@@ -17,23 +17,10 @@ function authenticateToken(req, res, next) {
         const decoded = jwt.verify(
             token,
             process.env.JWT_SECRET,
-            {
-                algorithms: ['HS256'],
-                issuer: process.env.JWT_ISSUER,
-                audience: process.env.JWT_AUDIENCE
-            }
         );
-
-        // Remover possíveis identificadores enviados pelo cliente.
-        delete req.headers['x-user-id'];
-        delete req.headers['x-user-role'];
-
-        // Guardar a identidade validada.
         req.user = decoded;
 
-        // Encaminhar a identidade validada para o microserviço.
-        req.headers['x-user-id'] = String(decoded.sub);
-        req.headers['x-user-role'] = String(decoded.role || 'user');
+        req.headers['user-id'] = String(decoded.id);
 
         next();
 

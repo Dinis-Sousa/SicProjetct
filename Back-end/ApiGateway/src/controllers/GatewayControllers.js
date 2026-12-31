@@ -3,37 +3,37 @@ const { createServiceProxy } = require('../services/gatewayServices.js');
 
 const userProxy = createServiceProxy(
     services.user,
-    '/users'
+    'api/users'
 );
 
 const authProxy = createServiceProxy(
     services.user,
-    '/auth'
+    '/api/auth'
 );
 
 const hotelProxy = createServiceProxy(
     services.hotel,
-    '/hotels'
+    'api/hotels'
 );
 
 const availabilityProxy = createServiceProxy(
     services.availability,
-    '/availability'
+    'api/availability'
 );
 
 const bookingProxy = createServiceProxy(
     services.booking,
-    '/bookings'
+    'api/bookings'
 );
 
 const paymentProxy = createServiceProxy(
     services.payment,
-    '/payments'
+    'api/payments'
 );
 
 const notificationProxy = createServiceProxy(
     services.notification,
-    '/notifications'
+    'api/notifications'
 );
 
 module.exports = {

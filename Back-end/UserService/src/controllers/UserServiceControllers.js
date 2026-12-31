@@ -29,6 +29,10 @@ export const login = async (req, res, next) => {
 };
 
 export const getProfile = async (req, res, next) => {
+  req.user = {
+        id: req.headers['user-id'],
+    };
+    console.log('User ID:', req.user.id);
   try {
     const user = await UserService.getProfile(req.user.id);
     res.json(user);

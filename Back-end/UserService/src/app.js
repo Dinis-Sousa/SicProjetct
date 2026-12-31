@@ -2,6 +2,7 @@
 import express from "express";
 import cors from "cors";
 
+import authUserRoutes from "./routes/authUserServiceRoutes.js";
 import userRoutes from "./routes/userServiceRoutes.js";
 
 const app = express();
@@ -9,6 +10,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use("/api/auth", authUserRoutes);
 app.use("/api/users", userRoutes);
 
 app.use((err, req, res, next) => {

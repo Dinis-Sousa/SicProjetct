@@ -1,5 +1,17 @@
 
 services:
+  api-gateway:
+    build: ./ApiGateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql-user
+      - mysql-hotel
+      - mysql-availability
+      - mysql-booking
+      - mysql-payment
+      - mongodb
+      - rabbitmq
 
   mysql-user:
     image: mysql:8.4
